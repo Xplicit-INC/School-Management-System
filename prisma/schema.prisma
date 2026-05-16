@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id       String @id @default(cuid())
+  email    String @unique
+  password String
+  role     String // "STUDENT", "TEACHER", "ADMIN", "PARENT"
+
+  // Person Attributes
+  name    String
+  age     Int
+  address String
+  phone   String
+  
+  // Role-specific Relations
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  courses         Course[]     @relation("TeacherCourses")
+  attendances     Attendance[]
+  results         Result[]
+  primaryParentId String?
+  primaryParent   User?        @relation("ParentChild", fields: [primaryParentId], references: [id])
+  children        User[]       @relation("ParentChild")
+  classroomId     String?
+  classroom       Classroom?   @relation(fields: [classroomId], references: [id])
+  fees            Fee[]
+}
+
+model Course {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  teacherId   String?
+  teacher     User?    @relation("TeacherCourses", fields: [teacherId], references: [id])
+  exams       Exam[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Classroom {
+  id       String @id @default(cuid())
+  grade    String
+  section  String
+  students User[]
+}
+
+model Attendance {
+  id        String   @id @default(cuid())
+  studentId String
+  student   User     @relation(fields: [studentId], references: [id])
+  date      DateTime
+  present   Boolean
+}
+
+model Exam {
+  id       String   @id @default(cuid())
+  name     String   // e.g., "Midterm 1"
+  date     DateTime
+  courseId String
+  course   Course   @relation(fields: [courseId], references: [id])
+  results  Result[]
+}
+
+model Result {
+  id        String @id @default(cuid())
+  examId    String
+  exam      Exam   @relation(fields: [examId], references: [id])
+  studentId String
+  student   User   @relation(fields: [studentId], references: [id])
+  marks     Int
+}
+
+model Fee {
+  id        String   @id @default(cuid())
+  parentId  String
+  parent    User     @relation(fields: [parentId], references: [id])
+  studentId String
+  amount    Float
+  status    String   // "PENDING", "PAID"
+  dueDate   DateTime
+  paidAt    DateTime?
+}
