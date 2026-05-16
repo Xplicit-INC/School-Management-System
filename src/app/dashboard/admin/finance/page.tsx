@@ -160,7 +160,7 @@ export default function FinancePage() {
             <motion.div initial={{ opacity: 0, scale: 0.9, x: '-50%', y: '-50%' }} animate={{ opacity: 1, scale: 1, x: '-50%', y: '-50%' }} exit={{ opacity: 0, scale: 0.9, x: '-50%', y: '-50%' }} transition={{ type: 'spring', stiffness: 120 }}
               style={{ position: 'fixed', top: '50%', left: '50%', width: 'min(480px, calc(100vw - 2rem))', maxHeight: '90vh', overflowY: 'auto', background: 'white', borderRadius: '20px', zIndex: 201, overflow: 'hidden', boxShadow: '0 32px 80px rgba(0,0,0,0.3)' }}>
               <div style={{ background: '#1B4FD8', color: 'white', padding: '1.5rem', textAlign: 'center', position: 'relative' }}>
-                <div style={{ fontSize: '1.4rem', fontWeight: 700 }}>🏫 EduNexus School</div>
+                <div style={{ fontSize: '1.4rem', fontWeight: 700 }}>🏫 Skolaris</div>
                 <div style={{ opacity: 0.8, fontSize: '0.85rem' }}>Official Payment Receipt</div>
                 <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 0.05, fontSize: '5rem', fontWeight: 900, transform: 'rotate(-30deg)', color: 'white', pointerEvents: 'none' }}>PAID</div>
               </div>

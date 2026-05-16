@@ -2,6 +2,7 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { BookOpen, CheckCircle2, TrendingUp, Award, Clock } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { AreaChart, Area, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid } from 'recharts';
 
 function useCountUp(target: number, duration = 1200) {
@@ -35,6 +36,7 @@ const upcomingExams = [
 ];
 
 export default function StudentDashboard() {
+  const router = useRouter();
   const attendanceCount = useCountUp(94);
   const gradeCount = useCountUp(89);
   const courseCount = useCountUp(6);
@@ -48,12 +50,17 @@ export default function StudentDashboard() {
       {/* KPI Row */}
       <div className="stats-grid" style={{ marginBottom: '2rem' }}>
         {[
-          { icon: BookOpen, label: 'Enrolled Courses', value: courseCount, suffix: '', color: '#1B4FD8' },
-          { icon: CheckCircle2, label: 'Attendance Rate', value: attendanceCount, suffix: '%', color: '#10B981' },
-          { icon: TrendingUp, label: 'Average Score', value: gradeCount, suffix: '%', color: '#F59E0B' },
-          { icon: Award, label: 'Class Rank', value: 3, suffix: 'rd', color: '#8B5CF6' },
-        ].map(({ icon: Icon, label, value, suffix, color }, i) => (
-          <motion.div key={i} className="glass-card" style={{ padding: '1.5rem', borderTop: `3px solid ${color}` }} variants={itemVariants} whileHover={{ y: -5 }}>
+          { icon: BookOpen, label: 'Enrolled Courses', value: courseCount, suffix: '', color: '#1B4FD8', path: '/dashboard/student/courses' },
+          { icon: CheckCircle2, label: 'Attendance Rate', value: attendanceCount, suffix: '%', color: '#10B981', path: '/dashboard/student/grades' }, // Assuming grades for now
+          { icon: TrendingUp, label: 'Average Score', value: gradeCount, suffix: '%', color: '#F59E0B', path: '/dashboard/student/grades' },
+          { icon: Award, label: 'Class Rank', value: 3, suffix: 'rd', color: '#8B5CF6', path: '/dashboard/student/grades' },
+        ].map(({ icon: Icon, label, value, suffix, color, path }, i) => (
+          <motion.div key={i} className="glass-card" 
+            style={{ padding: '1.5rem', borderTop: `3px solid ${color}`, cursor: 'pointer' }} 
+            variants={itemVariants} 
+            whileHover={{ y: -5 }}
+            onClick={() => router.push(path)}
+          >
             <div style={{ background: `${color}15`, borderRadius: '12px', width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
               <Icon size={22} color={color} />
             </div>

@@ -9,11 +9,11 @@ export default function AdminTeachersPage() {
   const [searchQuery, setSearchQuery] = useState('');
   
   const [teachers, setTeachers] = useState([
-    { id: 'TCH-2001', name: 'James Adeyemi', department: 'Mathematics', email: 'j.adeyemi@edunexus.edu', status: 'Active' },
-    { id: 'TCH-2002', name: 'Sarah Okuwobi', department: 'Science', email: 's.okuwobi@edunexus.edu', status: 'Active' },
-    { id: 'TCH-2003', name: 'David Smith', department: 'English', email: 'd.smith@edunexus.edu', status: 'On Leave' },
-    { id: 'TCH-2004', name: 'Ngozi Eze', department: 'Social Studies', email: 'n.eze@edunexus.edu', status: 'Active' },
-    { id: 'TCH-2005', name: 'Abdul Rahman', department: 'Physical Education', email: 'a.rahman@edunexus.edu', status: 'Active' },
+    { id: 'TCH-2001', name: 'James Adeyemi', department: 'Mathematics', email: 'j.adeyemi@skolaris.ng', status: 'Active' },
+    { id: 'TCH-2002', name: 'Sarah Okuwobi', department: 'Science', email: 's.okuwobi@skolaris.ng', status: 'Active' },
+    { id: 'TCH-2003', name: 'David Smith', department: 'English', email: 'd.smith@skolaris.ng', status: 'On Leave' },
+    { id: 'TCH-2004', name: 'Ngozi Eze', department: 'Social Studies', email: 'n.eze@skolaris.ng', status: 'Active' },
+    { id: 'TCH-2005', name: 'Abdul Rahman', department: 'Physical Education', email: 'a.rahman@skolaris.ng', status: 'Active' },
   ]);
 
   const [formData, setFormData] = useState({ name: '', email: '', department: 'Mathematics', phone: '' });
@@ -43,7 +43,7 @@ export default function AdminTeachersPage() {
     const newTeacher = {
       id: `TCH-${Math.floor(2000 + Math.random() * 8000)}`,
       name: formData.name,
-      email: formData.email || `${formData.name.split(' ')[0].toLowerCase()}@edunexus.edu`,
+      email: formData.email || `${formData.name.split(' ')[0].toLowerCase()}@skolaris.ng`,
       department: formData.department,
       status: 'Active'
     };
@@ -95,7 +95,7 @@ export default function AdminTeachersPage() {
               </h3>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(250px, 100%), 1fr))', gap: '1.5rem' }}>
                 <div className="form-group" style={{ marginBottom: 0 }}><label>Full Name</label><input type="text" placeholder="e.g. James Adeyemi" value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} /></div>
-                <div className="form-group" style={{ marginBottom: 0 }}><label>Email Address</label><input type="email" placeholder="e.g. james@edunexus.edu" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} /></div>
+                <div className="form-group" style={{ marginBottom: 0 }}><label>Email Address</label><input type="email" placeholder="e.g. james@skolaris.ng" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} /></div>
                 <div className="form-group" style={{ marginBottom: 0 }}>
                   <label>Department</label>
                   <select value={formData.department} onChange={(e) => setFormData({...formData, department: e.target.value})}>

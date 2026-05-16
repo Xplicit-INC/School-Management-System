@@ -116,7 +116,7 @@ export default function SettingsPage() {
                 <div className="profile-form-grid">
                   <div className="form-group" style={{ marginBottom: 0 }}><label>First Name</label><input type="text" defaultValue="System" /></div>
                   <div className="form-group" style={{ marginBottom: 0 }}><label>Last Name</label><input type="text" defaultValue="Admin" /></div>
-                  <div className="form-group" style={{ marginBottom: 0 }}><label>Email</label><input type="email" defaultValue="admin@edunexus.edu.ng" /></div>
+                  <div className="form-group" style={{ marginBottom: 0 }}><label>Email</label><input type="email" defaultValue="admin@skolaris.ng" /></div>
                   <div className="form-group" style={{ marginBottom: 0 }}><label>Phone</label><input type="tel" defaultValue="+234 801 234 5678" /></div>
                   <div className="form-group" style={{ marginBottom: 0, gridColumn: 'span 2' }}><label>Role</label><input type="text" defaultValue="Administrator" disabled style={{ opacity: 0.6 }} /></div>
                 </div>
@@ -128,9 +128,9 @@ export default function SettingsPage() {
               <div>
                 <h3 style={{ fontWeight: 700, marginBottom: '1.5rem' }}>School Branding</h3>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                  <div className="form-group" style={{ marginBottom: 0 }}><label>School Name</label><input type="text" defaultValue="EduNexus Academy" /></div>
+                  <div className="form-group" style={{ marginBottom: 0 }}><label>School Name</label><input type="text" defaultValue="Skolaris Academy" /></div>
                   <div className="form-group" style={{ marginBottom: 0 }}><label>School Address</label><input type="text" defaultValue="12 Commerce Drive, Victoria Island, Lagos" /></div>
-                  <div className="form-group" style={{ marginBottom: 0 }}><label>Custom Domain</label><input type="text" defaultValue="edunexus.edu.ng" /></div>
+                  <div className="form-group" style={{ marginBottom: 0 }}><label>Custom Domain</label><input type="text" defaultValue="skolaris.ng" /></div>
                   <div>
                     <label style={{ display: 'block', fontWeight: 500, color: 'var(--text-muted)', marginBottom: '0.5rem' }}>School Logo</label>
                     <div style={{ border: '2px dashed var(--surface-border)', borderRadius: '12px', padding: '2rem', textAlign: 'center', cursor: 'pointer' }}>

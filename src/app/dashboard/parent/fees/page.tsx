@@ -166,7 +166,7 @@ export default function FeesPage() {
               <div style={{ background: 'linear-gradient(135deg, #1B4FD8, #3B70F2)', color: 'white', padding: '1.5rem', textAlign: 'center', position: 'relative' }}>
                 <button onClick={() => setReceiptOpen(false)} style={{ position: 'absolute', top: '1rem', right: '1rem', background: 'rgba(255,255,255,0.15)', border: 'none', color: 'white', borderRadius: '8px', padding: '4px 8px', cursor: 'pointer' }}><X size={16} /></button>
                 <FileText size={36} color="white" style={{ margin: '0 auto 0.75rem' }} />
-                <div style={{ fontSize: '1.2rem', fontWeight: 700 }}>🏫 EduNexus Academy</div>
+                <div style={{ fontSize: '1.2rem', fontWeight: 700 }}>🏫 Skolaris</div>
                 <div style={{ opacity: 0.8, fontSize: '0.82rem' }}>12 Commerce Drive, Victoria Island, Lagos</div>
                 <div style={{ marginTop: '0.75rem', background: 'rgba(255,255,255,0.12)', borderRadius: '8px', padding: '0.4rem 0.75rem', display: 'inline-block', fontSize: '0.85rem', fontWeight: 700 }}>
                   OFFICIAL PAYMENT RECEIPT

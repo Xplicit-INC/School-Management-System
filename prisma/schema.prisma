@@ -6,6 +6,11 @@ datasource db {
   provider = "sqlite"
 }
 
+enum SchoolSection {
+  JUNIOR
+  SENIOR
+}
+
 model User {
   id       String @id @default(cuid())
   email    String @unique
@@ -33,22 +38,34 @@ model User {
   fees            Fee[]
 }
 
+model Subject {
+  id      String   @id @default(cuid())
+  name    String   // e.g. "Mathematics"
+  courses Course[]
+}
+
 model Course {
   id          String   @id @default(cuid())
-  name        String
-  description String
+  subjectId   String
+  subject     Subject  @relation(fields: [subjectId], references: [id])
+  classroomId String
+  classroom   Classroom @relation(fields: [classroomId], references: [id])
   teacherId   String?
   teacher     User?    @relation("TeacherCourses", fields: [teacherId], references: [id])
+  
   exams       Exam[]
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  @@unique([subjectId, classroomId])
 }
 
 model Classroom {
-  id       String @id @default(cuid())
-  grade    String
-  section  String
+  id      String        @id @default(cuid())
+  name    String        // e.g. "JSS 1A"
+  section SchoolSection // JUNIOR or SENIOR
   students User[]
+  courses  Course[]
 }
 
 model Attendance {

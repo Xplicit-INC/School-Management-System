@@ -1,17 +1,41 @@
-@import url('https://fonts.googleapis.com/css2?family=Clash+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-  --primary: #1B4FD8;
-  --primary-light: #3B70F2;
-  --accent: #F59E0B;
-  --accent-2: #10B981;
+  /* Skolaris Brand Identity */
+  --sk-blue:          #1B4FD8;
+  --sk-blue-light:    #3B70F2;
+  --sk-blue-pale:     #E8EFFD;
+  --sk-amber:         #F59E0B;
+  --sk-amber-light:   #FCD34D;
+  --sk-amber-pale:    #FEF3C7;
+  --sk-green:         #10B981;
+  --sk-green-pale:    #D1FAE5;
+  --sk-red:           #EF4444;
+  --sk-red-pale:      #FEE2E2;
+  --sk-navy:          #0C1A3A;
+  --sk-navy-mid:      #1E2E52;
+  --sk-slate:         #64748B;
+  --sk-cloud:         #F0F4FF;
+  --sk-white:         #FFFFFF;
+  --sk-border:        rgba(27, 79, 216, 0.12);
+
+  /* Typography */
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body:    'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Courier New', monospace;
+
+  /* Legacy aliases for existing UI components */
+  --primary: var(--sk-blue);
+  --primary-light: var(--sk-blue-light);
+  --accent: var(--sk-amber);
+  --accent-2: var(--sk-green);
   --surface: rgba(255, 255, 255, 0.92);
-  --page-bg: #EEF2FF;
-  --surface-dark: #0F172A;
-  --surface-border: rgba(27, 79, 216, 0.12);
-  --text-main: #0F172A;
-  --text-muted: #64748B;
-  --danger: #EF4444;
+  --page-bg: var(--sk-cloud);
+  --surface-dark: var(--sk-navy);
+  --surface-border: var(--sk-border);
+  --text-main: var(--sk-navy);
+  --text-muted: var(--sk-slate);
+  --danger: var(--sk-red);
   --shadow-sm: 0 2px 8px rgba(27, 79, 216, 0.08);
   --shadow-lg: 0 8px 32px rgba(27, 79, 216, 0.12);
   --glass-blur: blur(16px);
@@ -32,12 +56,12 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-body);
   -webkit-tap-highlight-color: transparent;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Clash Display', 'Plus Jakarta Sans', sans-serif;
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: var(--font-display);
   letter-spacing: -0.02em;
 }
 

@@ -9,6 +9,8 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { useTheme } from 'next-themes';
+import { toast } from 'sonner';
+import Logo from '../../components/Logo';
 
 const menuItems: Record<string, any[]> = {
   student: [
@@ -93,8 +95,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               justifyContent: (!isMobile && sidebarCollapsed) ? 'center' : 'flex-start',
               background: isActive ? `${accent}15` : 'transparent',
               color: isActive ? accent : 'var(--text-muted)',
-              borderLeft: isActive ? `3px solid ${accent}` : '3px solid transparent',
-              paddingLeft: (!isMobile && sidebarCollapsed) ? '0' : undefined,
+              borderRadius: '12px',
+              margin: (!isMobile && sidebarCollapsed) ? '0 12px' : '0',
+              paddingLeft: (!isMobile && sidebarCollapsed) ? '0' : '1.25rem',
+              transition: 'all 0.2s ease',
             }}
             title={(!isMobile && sidebarCollapsed) ? item.name : undefined}
           >
@@ -133,6 +137,40 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           )}
         </AnimatePresence>
       </Link>
+
+      {/* Profile/Avatar at bottom */}
+      <div style={{
+        marginTop: '1.5rem',
+        padding: (!isMobile && sidebarCollapsed) ? '12px 0' : '1.25rem',
+        borderTop: '1px solid var(--surface-border)',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: (!isMobile && sidebarCollapsed) ? 'center' : 'flex-start',
+        gap: '0.75rem'
+      }}>
+        <div style={{
+          width: 40,
+          height: 40,
+          borderRadius: '50%',
+          background: `linear-gradient(135deg, ${accent}, ${accent}88)`,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: 'white',
+          fontWeight: 700,
+          fontSize: '1rem',
+          flexShrink: 0,
+          boxShadow: `0 4px 12px ${accent}33`
+        }}>
+          {roleNames[role].charAt(0)}
+        </div>
+        {(!isMobile && !sidebarCollapsed) && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            <div style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-main)', whiteSpace: 'nowrap' }}>{roleNames[role]}</div>
+            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'capitalize' }}>{role}</div>
+          </motion.div>
+        )}
+      </div>
     </>
   );
 
@@ -142,9 +180,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       {/* ── DESKTOP SIDEBAR ──────────────────── */}
       <motion.aside
         className="sidebar"
-        animate={!isMobile ? { width: sidebarCollapsed ? 72 : 280 } : {}}
+        animate={!isMobile ? { width: sidebarCollapsed ? 80 : 280 } : {}}
         transition={{ duration: 0.3, ease: 'easeInOut' }}
-        style={!isMobile ? { overflow: 'hidden', minWidth: sidebarCollapsed ? 72 : 280 } : {}}
+        style={!isMobile ? { 
+          overflow: 'hidden', 
+          minWidth: sidebarCollapsed ? 80 : 280,
+          padding: sidebarCollapsed ? '2rem 0' : '2rem 1.5rem'
+        } : {}}
       >
         {/* Brand row */}
         <div className="sidebar-brand-row">
@@ -154,18 +196,18 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="brand"
-                style={{ margin: 0 }}
+                className="brand font-display"
+                style={{ margin: 0, gap: '0.5rem' }}
               >
-                <BookOpen size={22} color={accent} />
-                EduNexus
+                <Logo width={28} height={28} />
+                <span>Skol<span style={{ color: '#F59E0B' }}>aris</span></span>
               </motion.div>
             )}
           </AnimatePresence>
 
           {sidebarCollapsed && !isMobile && (
-            <div style={{ background: accent, borderRadius: '10px', padding: '8px', display: 'flex' }}>
-              <BookOpen size={20} color="white" />
+            <div style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
+              <Logo width={32} height={32} />
             </div>
           )}
 
@@ -207,9 +249,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               transition={{ type: 'spring', stiffness: 300, damping: 32 }}
             >
               <div className="mobile-drawer-header">
-                <div className="brand" style={{ margin: 0, fontSize: '1.4rem' }}>
-                  <BookOpen size={20} color={accent} />
-                  EduNexus
+                <div className="brand font-display" style={{ margin: 0, fontSize: '1.4rem', gap: '0.5rem' }}>
+                  <Logo width={24} height={24} />
+                  <span>Skol<span style={{ color: '#F59E0B' }}>aris</span></span>
                 </div>
                 <button className="mobile-close-btn" onClick={() => setMobileMenuOpen(false)}>
                   <X size={22} />
@@ -314,7 +356,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid var(--surface-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <h3 style={{ fontWeight: 700 }}>Notifications</h3>
                 <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-                  <button style={{ background: 'none', border: 'none', color: '#1B4FD8', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 500 }}>Mark all read</button>
+                  <button 
+                    onClick={() => toast.success('All notifications marked as read.')}
+                    style={{ background: 'none', border: 'none', color: '#1B4FD8', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 500 }}
+                  >
+                    Mark all read
+                  </button>
                   <button onClick={() => setNotifOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}><X size={20} /></button>
                 </div>
               </div>

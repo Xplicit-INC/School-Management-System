@@ -1,6 +1,7 @@
 'use client';
 import { motion, AnimatePresence } from 'framer-motion';
-import { BookOpen, User, Lock, ArrowRight, GraduationCap, Users, ClipboardCheck, TrendingUp, ChevronRight } from 'lucide-react';
+import { User, Lock, GraduationCap, Users, ClipboardCheck, TrendingUp, ChevronRight, Loader2 } from 'lucide-react';
+import Logo from '../components/Logo';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
@@ -26,6 +27,7 @@ export default function LoginPage() {
   const [shake, setShake] = useState(false);
   const [step, setStep] = useState(1); // 1=Login, 2=MFA
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
+  const [isVerifying, setIsVerifying] = useState(false);
 
   const selectedRole = ROLES.find(r => r.key === role)!;
 
@@ -48,11 +50,24 @@ export default function LoginPage() {
       const next = document.getElementById(`otp-${index + 1}`);
       next?.focus();
     }
+
+    // Auto-verify when all 6 digits are filled
+    if (newOtp.every(d => d !== '')) {
+      setIsVerifying(true);
+      setTimeout(() => {
+        router.push(`/dashboard/${role.toLowerCase()}`);
+      }, 1500);
+    }
   };
 
   const handleMfaSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    router.push(`/dashboard/${role.toLowerCase()}`);
+    if (otp.every(d => d !== '')) {
+      setIsVerifying(true);
+      setTimeout(() => {
+        router.push(`/dashboard/${role.toLowerCase()}`);
+      }, 1500);
+    }
   };
 
   return (
@@ -97,10 +112,10 @@ export default function LoginPage() {
             transition={{ delay: 0.3, type: 'spring', stiffness: 120 }}
             style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '3rem' }}
           >
-            <div style={{ background: '#1B4FD8', borderRadius: '12px', padding: '10px', display: 'flex' }}>
-              <BookOpen size={28} color="white" />
-            </div>
-            <span style={{ fontSize: '1.8rem', fontWeight: 700, color: 'white', fontFamily: 'Clash Display, sans-serif' }}>EduNexus</span>
+            <Logo width={48} height={48} />
+            <span style={{ fontSize: '2rem', fontWeight: 400, color: 'white', fontFamily: 'var(--font-display)' }}>
+              Skol<span style={{ color: '#F59E0B' }}>aris</span>
+            </span>
           </motion.div>
 
           <motion.h2
@@ -109,7 +124,7 @@ export default function LoginPage() {
             transition={{ delay: 0.5 }}
             style={{ fontSize: '2.5rem', fontWeight: 700, color: 'white', marginBottom: '1rem', lineHeight: 1.2 }}
           >
-            Africa's Premier School Management Platform
+            Africa&apos;s Premier School Management Platform
           </motion.h2>
           <motion.p
             initial={{ opacity: 0 }}
@@ -167,8 +182,10 @@ export default function LoginPage() {
         <AnimatePresence mode="wait">
           {step === 1 ? (
             <motion.div key="step1" initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.3 }}>
-              <h1 style={{ fontSize: '2rem', fontWeight: 700, marginBottom: '0.5rem', color: '#0F172A' }}>Welcome back</h1>
-              <p style={{ color: '#64748B', marginBottom: '2rem' }}>Sign in to your EduNexus account</p>
+              <div style={{ textAlign: 'center' }}>
+                <h1 style={{ fontSize: '2rem', fontWeight: 700, marginBottom: '0.5rem', color: '#0F172A' }}>Welcome back</h1>
+                <p style={{ color: '#64748B', marginBottom: '2rem' }}>Sign in to your Skolaris account</p>
+              </div>
 
               {/* Role Selector Tabs */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.5rem', marginBottom: '2rem', background: '#EEF2FF', padding: '4px', borderRadius: '12px' }}>
@@ -202,7 +219,7 @@ export default function LoginPage() {
                 <div className="form-group">
                   <label>Email Address</label>
                   <div style={{ position: 'relative' }}>
-                    <input type="email" placeholder="name@school.edu.ng" value={email} onChange={e => setEmail(e.target.value)} />
+                    <input type="email" placeholder="name@skolaris.ng" value={email} onChange={e => setEmail(e.target.value)} />
                     <User size={18} color="#94A3B8" style={{ position: 'absolute', right: '16px', top: '50%', transform: 'translateY(-50%)' }} />
                   </div>
                 </div>
@@ -213,10 +230,6 @@ export default function LoginPage() {
                     <input type="password" placeholder="••••••••" value={password} onChange={e => setPassword(e.target.value)} />
                     <Lock size={18} color="#94A3B8" style={{ position: 'absolute', right: '16px', top: '50%', transform: 'translateY(-50%)' }} />
                   </div>
-                </div>
-
-                <div style={{ textAlign: 'right', marginBottom: '1.5rem' }}>
-                  <a href="#" style={{ fontSize: '0.9rem', color: '#1B4FD8', textDecoration: 'none', fontWeight: 500 }}>Forgot password?</a>
                 </div>
 
                 <motion.button
@@ -235,6 +248,10 @@ export default function LoginPage() {
                     <ChevronRight size={20} />
                   </motion.span>
                 </motion.button>
+
+                <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
+                  <a href="#" style={{ fontSize: '0.9rem', color: '#1B4FD8', textDecoration: 'none', fontWeight: 500 }}>Forgot password?</a>
+                </div>
               </motion.form>
             </motion.div>
           ) : (
@@ -255,34 +272,41 @@ export default function LoginPage() {
                       maxLength={1}
                       value={digit}
                       onChange={e => handleOtpChange(i, e.target.value)}
+                      disabled={isVerifying}
                       style={{
                         width: 52, height: 60, textAlign: 'center', fontSize: '1.5rem', fontWeight: 700,
-                        border: `2px solid ${digit ? selectedRole.color : '#E2E8F0'}`,
-                        borderRadius: '12px', background: digit ? `${selectedRole.color}10` : 'white',
+                        border: `2px solid ${digit ? (isVerifying ? '#E2E8F0' : selectedRole.color) : '#E2E8F0'}`,
+                        borderRadius: '12px', background: digit ? (isVerifying ? '#F8FAFC' : `${selectedRole.color}10`) : 'white',
                         outline: 'none', transition: 'all 0.2s', color: '#0F172A',
                         fontFamily: 'JetBrains Mono, monospace',
+                        opacity: isVerifying ? 0.6 : 1
                       }}
                     />
                   ))}
                 </div>
 
-                <motion.button
-                  type="submit"
-                  whileHover={{ scale: 1.02, boxShadow: '0 8px 24px rgba(27,79,216,0.4)' }}
-                  whileTap={{ scale: 0.97 }}
-                  style={{
-                    width: '100%', padding: '1rem', background: selectedRole.color,
-                    color: 'white', border: 'none', borderRadius: '12px', fontSize: '1rem',
-                    fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center',
-                    justifyContent: 'center', gap: '0.5rem',
-                  }}
-                >
-                  <ArrowRight size={20} /> Verify & Enter Portal
-                </motion.button>
-
-                <p style={{ textAlign: 'center', marginTop: '1.5rem', fontSize: '0.9rem', color: '#64748B' }}>
-                  Didn't receive code? <a href="#" style={{ color: '#1B4FD8', fontWeight: 500 }}>Resend</a>
-                </p>
+                <AnimatePresence>
+                  {isVerifying ? (
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem', marginTop: '1rem' }}
+                    >
+                      <motion.div
+                        animate={{ rotate: 360 }}
+                        transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+                        style={{ display: 'flex' }}
+                      >
+                        <Loader2 size={32} color={selectedRole.color} />
+                      </motion.div>
+                      <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', fontWeight: 500 }}>Verifying your identity...</p>
+                    </motion.div>
+                  ) : (
+                    <p style={{ textAlign: 'center', marginTop: '1.5rem', fontSize: '0.9rem', color: '#64748B' }}>
+                      Didn&apos;t receive code? <a href="#" style={{ color: '#1B4FD8', fontWeight: 500 }}>Resend</a>
+                    </p>
+                  )}
+                </AnimatePresence>
               </form>
             </motion.div>
           )}

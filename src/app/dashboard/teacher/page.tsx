@@ -2,6 +2,7 @@
 import { motion } from 'framer-motion';
 import { Users, ClipboardList, FileEdit, CheckSquare } from 'lucide-react';
 import { useState } from 'react';
+import { toast } from 'sonner';
 
 export default function TeacherDashboard() {
   const [attendanceSaved, setAttendanceSaved] = useState(false);
@@ -17,7 +18,12 @@ export default function TeacherDashboard() {
 
   const handleTakeAttendance = () => {
     setAttendanceSaved(true);
+    toast.success('Attendance for Math 101 has been logged!');
     setTimeout(() => setAttendanceSaved(false), 3000);
+  };
+
+  const handleRecordResult = () => {
+    toast.success('Academic result recorded and report generated!');
   };
 
   return (
@@ -82,7 +88,7 @@ export default function TeacherDashboard() {
             <label>Alex Johnson Score</label>
             <input type="number" placeholder="Enter marks out of 100" defaultValue="92" />
           </div>
-          <motion.button className="btn-primary" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+          <motion.button className="btn-primary" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={handleRecordResult}>
             Record Result & Generate Report
           </motion.button>
         </motion.div>

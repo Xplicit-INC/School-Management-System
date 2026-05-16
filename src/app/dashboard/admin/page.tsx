@@ -2,6 +2,7 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { GraduationCap, Users, DollarSign, ClipboardCheck, TrendingUp, TrendingDown, Plus, Bell, FileText } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { AreaChart, Area, BarChart, Bar, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 // Animated number counter hook
@@ -45,7 +46,7 @@ const recentStudents = [
   { name: 'Oluwaseun Bello', id: 'STU-2404', grade: 'SS 1', status: 'Active', initials: 'OB' },
 ];
 
-function KPICard({ icon: Icon, label, value, trend, trendUp, color, sparkBase }: any) {
+function KPICard({ icon: Icon, label, value, trend, trendUp, color, sparkBase, path, onClick }: any) {
   const count = useCountUp(value);
   const data = sparkData(sparkBase);
   const displayValue = label.includes('Fee') ? `₦${(count / 1000000).toFixed(1)}M` : label.includes('Rate') ? `${count}%` : count.toLocaleString();
@@ -53,8 +54,9 @@ function KPICard({ icon: Icon, label, value, trend, trendUp, color, sparkBase }:
   return (
     <motion.div
       className="glass-card"
-      style={{ padding: '1.5rem', cursor: 'default', borderTop: `3px solid ${color}` }}
+      style={{ padding: '1.5rem', cursor: 'pointer', borderTop: `3px solid ${color}` }}
       whileHover={{ y: -5, boxShadow: `0 12px 32px ${color}22` }}
+      onClick={onClick}
       transition={{ duration: 0.2 }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
@@ -86,6 +88,7 @@ function KPICard({ icon: Icon, label, value, trend, trendUp, color, sparkBase }:
 }
 
 export default function AdminDashboard() {
+  const router = useRouter();
   const containerVariants = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.1 } } };
   const itemVariants = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } };
 
@@ -94,10 +97,10 @@ export default function AdminDashboard() {
 
       {/* KPI Strip */}
       <div className="stats-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', marginBottom: '2rem' }}>
-        <KPICard icon={GraduationCap} label="Total Students" value={1240} trend="↑ 12% this term" trendUp color="#1B4FD8" sparkBase={1200} />
-        <KPICard icon={Users} label="Active Teachers" value={48} trend="↑ 4% this term" trendUp color="#10B981" sparkBase={46} />
-        <KPICard icon={DollarSign} label="Fee Collection" value={2300000} trend="↑ 8% vs target" trendUp color="#F59E0B" sparkBase={2100000} />
-        <KPICard icon={ClipboardCheck} label="Attendance Rate" value={94} trend="↓ 1.2% yesterday" trendUp={false} color="#8B5CF6" sparkBase={90} />
+        <KPICard icon={GraduationCap} label="Total Students" value={1240} trend="↑ 12% this term" trendUp color="#1B4FD8" sparkBase={1200} onClick={() => router.push('/dashboard/admin/students')} />
+        <KPICard icon={Users} label="Active Teachers" value={48} trend="↑ 4% this term" trendUp color="#10B981" sparkBase={46} onClick={() => router.push('/dashboard/admin/teachers')} />
+        <KPICard icon={DollarSign} label="Fee Collection" value={2300000} trend="↑ 8% vs target" trendUp color="#F59E0B" sparkBase={2100000} onClick={() => router.push('/dashboard/admin/finance')} />
+        <KPICard icon={ClipboardCheck} label="Attendance Rate" value={94} trend="↓ 1.2% yesterday" trendUp={false} color="#8B5CF6" sparkBase={90} onClick={() => router.push('/dashboard/admin/logs')} />
       </div>
 
       {/* Main Grid */}
@@ -160,7 +163,12 @@ export default function AdminDashboard() {
         <motion.div className="glass-card" variants={itemVariants} style={{ padding: 0, overflow: 'hidden' }}>
           <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid var(--surface-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h3 style={{ fontWeight: 700 }}>Recent Enrollments</h3>
-            <motion.button className="btn-primary" style={{ width: 'auto', marginTop: 0, padding: '0.5rem 1rem', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.25rem' }} whileHover={{ scale: 1.03 }}>
+            <motion.button 
+              className="btn-primary" 
+              style={{ width: 'auto', marginTop: 0, padding: '0.5rem 1rem', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.25rem' }} 
+              whileHover={{ scale: 1.03 }}
+              onClick={() => router.push('/dashboard/admin/students')}
+            >
               <Plus size={14} /> Enroll Student
             </motion.button>
           </div>
@@ -183,12 +191,13 @@ export default function AdminDashboard() {
           <h3 style={{ fontWeight: 700, marginBottom: '1.5rem' }}>Quick Actions</h3>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
             {[
-              { icon: Plus, label: 'Enroll Student', color: '#1B4FD8' },
-              { icon: Bell, label: 'Post Notice', color: '#F59E0B' },
-              { icon: FileText, label: 'Generate Report', color: '#10B981' },
-              { icon: Users, label: 'Manage Staff', color: '#8B5CF6' },
-            ].map(({ icon: Icon, label, color }, i) => (
+              { icon: Plus, label: 'Enroll Student', color: '#1B4FD8', path: '/dashboard/admin/students' },
+              { icon: Bell, label: 'Post Notice', color: '#F59E0B', path: '/dashboard/admin/noticeboard' },
+              { icon: FileText, label: 'Generate Report', color: '#10B981', path: '/dashboard/admin/logs' },
+              { icon: Users, label: 'Manage Staff', color: '#8B5CF6', path: '/dashboard/admin/teachers' },
+            ].map(({ icon: Icon, label, color, path }, i) => (
               <motion.button key={i} whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }}
+                onClick={() => router.push(path)}
                 style={{ padding: '1.25rem', textAlign: 'center', background: `${color}10`, borderRadius: '14px', border: `1px solid ${color}22`, cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}>
                 <Icon size={24} color={color} />
                 <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-main)' }}>{label}</span>

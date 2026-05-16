@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { CreditCard, Bell, CheckCircle2, Clock, AlertTriangle, Download } from 'lucide-react';
 import { BarChart, Bar, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid } from 'recharts';
 import { useState } from 'react';
+import { toast } from 'sonner';
 
 const feeItems = [
   { label: 'School Tuition', amount: 45000, status: 'Paid', date: 'Jan 15, 2026' },
@@ -30,7 +31,15 @@ export default function ParentDashboard() {
 
   const handlePay = () => {
     setPaying(true);
-    setTimeout(() => { setPaying(false); setPaid(true); }, 2000);
+    toast.promise(new Promise((resolve) => setTimeout(resolve, 2000)), {
+      loading: 'Processing payment...',
+      success: () => {
+        setPaying(false);
+        setPaid(true);
+        return 'Payment of ₦20,000 confirmed! Receipt sent to email.';
+      },
+      error: 'Payment failed. Please try again.',
+    });
   };
 
   const containerVariants = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.1 } } };
